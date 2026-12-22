@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://lkthxmtrhmxzivxwombh.supabase.co https://payipadmin.app.n8n.cloud; form-action 'none'; base-uri 'none'">
+<title>Matrícula de alunos</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <img src="logo-branco.png" alt="Numus" width="128" height="19"><span>Matrícula de alunos</span>
+  <button type="button" id="sair" hidden>Sair</button>
+</header>
+<main>
+  <noscript>Ative o JavaScript para usar esta página.</noscript>
+  <p id="aviso" class="aviso" role="alert" hidden></p>
+
+  <section id="tela-login" class="cartao estreito" hidden>
+    <h1>Entrar</h1>
+    <form id="form-login">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <button class="principal">Entrar</button>
+    </form>
+  </section>
+
+  <section id="tela-arquivo" hidden>
+    <h1>Enviar alunos</h1>
+    <p class="mudo">Cada linha do arquivo é uma pessoa. Nada é matriculado antes de você revisar a lista.</p>
+    <label class="soltar" id="soltar" for="arquivo">
+      <strong>Escolher arquivo CSV</strong><span>ou arraste para cá</span>
+      <input id="arquivo" type="file" accept=".csv,text/csv">
+    </label>
+    <div class="ajuda">
+      <h2>Colunas do arquivo</h2>
+      <dl>
+        <dt>nome</dt><dd>Nome completo</dd>
+        <dt>email</dt><dd>Um por pessoa</dd>
+        <dt>turma</dt><dd>Nome da revenda</dd>
+        <dt>perfil</dt><dd><b>motorista</b> libera o curso Motoristas por 30 dias. <b>cursos</b> libera os outros seis, sem prazo. Para os dois, escreva <b>motorista|cursos</b>.</dd>
+      </dl>
+      <button type="button" id="modelo">Baixar modelo</button>
+    </div>
+  </section>
+
+  <section id="tela-lista" hidden>
+    <h1 id="titulo-lista" tabindex="-1"></h1>
+    <p id="faixa-simulacao" class="simulacao" hidden>Modo de simulação: a página confere tudo, mas não matricula ninguém.</p>
+    <p id="resumo" role="status"></p>
+    <progress id="progresso" value="0" max="1" hidden aria-label="Andamento do envio"></progress>
+    <div class="acoes">
+      <button type="button" class="principal" id="enviar"></button>
+      <button type="button" id="relatorio" hidden>Baixar relatório</button>
+      <button type="button" id="outro">Escolher outro arquivo</button>
+    </div>
+    <div class="tabela" tabindex="0" role="region" aria-label="Alunos do arquivo">
+      <table><thead><tr><th>Linha</th><th>Nome</th><th>E-mail</th><th>Turma</th><th>Perfil</th><th>Situação</th></tr></thead><tbody id="linhas"></tbody></table>
+    </div>
+    <details id="caixa-turmas"><summary>Turmas que existem na Engaged</summary><p id="turmas"></p></details>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
